@@ -616,6 +616,18 @@ function openCarculator(){
       '});' +
       '<\/script>';
     html = html.replace(/<head([^>]*)>/i, '<head$1>' + guard);
+    // === Bridge sender: stream Carculator's current-month total (fuel+maintenance+loan) to Homeculator ===
+    var bridge = '<scr'+'ipt>(function(){\n'
+      + 'function send(){try{\n'
+      + '  var now=new Date(); var y=now.getFullYear(); var m=now.getMonth()+1; var tot=null;\n'
+      + '  if(typeof monthCarCost==="function"){ tot=Number(monthCarCost(y,m))||0; }\n'
+      + '  if(tot!==null && parent!==window){ parent.postMessage({source:"carculator",type:"carMonthlyTotal",total:tot,ym:(y+"-"+m)},"*"); }\n'
+      + '}catch(e){}}\n'
+      + 'window.addEventListener("load",function(){ setTimeout(send,600); });\n'
+      + 'setInterval(send,3000);\n'
+      + 'document.addEventListener("visibilitychange",function(){ if(!document.hidden) send(); });\n'
+      + '})();<\/scr'+'ipt>';
+    html = html.replace(/<\/body>/i, bridge + '</body>');
     fr.srcdoc = html;
     fr.setAttribute('data-loaded','1');
   }
@@ -813,13 +825,32 @@ function modName(id){ const m=MODULES.find(x=>x.id===id); return m?m.name:id; }
 function modColor(id){ const m=MODULES.find(x=>x.id===id); return m?m.color:'#8a94a6'; }
 function fmt(n){ return Math.round(n).toLocaleString('he-IL'); }
 
+// === Data bridge: live monthly car total streamed from the embedded Carculator (null until it reports) ===
+var carBridgeTotal = null;
+
 // sum expenses per module (exclude income from spend)
 function moduleTotal(id){
+  // The car module's spend comes LIVE from Carculator (fuel + maintenance + loan, current month).
+  // Fall back to any local demo/manual car expenses only until Carculator has reported.
+  if(id==='car' && carBridgeTotal!==null){ return carBridgeTotal; }
   return DB.expenses.filter(e=>e.mod===id).reduce((a,e)=>a+(Number(e.amount)||0),0);
 }
 function totalSpent(){
-  return DB.expenses.filter(e=>e.mod!=='income').reduce((a,e)=>a+(Number(e.amount)||0),0);
+  // Route every module through moduleTotal so the live car value flows into the big pie + hero.
+  return MODULES.filter(m=>m.id!=='income').reduce((a,m)=>a+moduleTotal(m.id),0);
 }
+// Receive the live car total from the Carculator iframe and refresh the dashboard.
+window.addEventListener('message', function(ev){
+  var d=ev && ev.data;
+  if(d && d.source==='carculator' && d.type==='carMonthlyTotal' && typeof d.total==='number' && isFinite(d.total)){
+    if(d.total!==carBridgeTotal){
+      carBridgeTotal = d.total;
+      try{ renderHome(); }catch(e){}
+      try{ if(document.getElementById('view-mods').classList.contains('active')) renderMods('modsGridFull', false); }catch(e){}
+      try{ if(document.getElementById('view-module').classList.contains('active') && currentModule==='car') openModule('car'); }catch(e){}
+    }
+  }
+});
 
 function renderHome(){
   const spent=totalSpent(), budget=Number(DB.budgetTotal)||0;
