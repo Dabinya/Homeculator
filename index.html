@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><style id="qw-theme">:root {
+  --color-bg: #faf9fc;
+  --color-text: #131920;
+  --color-navbar-bg: #f9f9fb;
+  --color-bg-chat-view: #fcfcfd;
+  --color-bg-secondary: #fff;
+  --color-bg-tertiary: #f9fafb;
+  --color-bg-hover: #f3f4f6;
+  --color-surface: #f9fafb;
+  --color-surface-hover: #f3f4f6;
+  --color-surface-active: #e5e7eb;
+  --color-border: #0000001f;
+  --color-border-light: #0000000f;
+  --color-border-strong: #d1d5db;
+  --color-primary: #4200db;
+  --color-primary-dark: #35009e;
+  --color-primary-light: #8575ff;
+  --color-primary-bg: #e8e6ff;
+  --color-primary-hover-border: #35009e;
+  --color-nav-icon-active: #4200db;
+  --color-nav-hover-border: #4200db;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent);
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent);
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent);
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent);
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent);
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent);
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent);
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent);
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent);
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent);
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent);
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent);
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent);
+  --color-focus-ring: color-mix(in srgb, #4200db 50%, transparent);
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent);
+  --block-hover-outline: 1px dashed color-mix(in srgb, #4200db 50%, transparent);
+  --block-selected-outline: 1px solid #8575ff;
+  --block-selection-outline-offset: 2px;
+  --block-selected-halo: 0 0 8px color-mix(in srgb, #4200db 40%, transparent);
+  --color-accent: #4200db;
+  --color-accent-foreground: #4200db;
+  --color-accent-dark: #35009e;
+  --color-accent-light: #e8e6ff;
+  --color-accent-inverse: #fff;
+  --color-link: #4200db;
+  --color-primary-gradient-end: #e8e6ff;
+  --color-primary-bg-solid: #e8e6ff;
+  --color-user-bubble: #f3f3f7;
+  --color-user-bubble-text: #131920;
+  --color-text-secondary: #5e5e5e;
+  --color-text-tertiary: #656871;
+  --color-text-muted: #9ca3af;
+  --color-text-on-primary: #fff;
+  --color-success: #00802f;
+  --color-success-dark: #00471e;
+  --color-success-light: #d9ffd6;
+  --color-success-hover: #005c26;
+  --color-success-bg: #e6f5eb;
+  --color-success-border: #b3d9bf;
+  --color-success-foreground: #00802f;
+  --color-success-dark-foreground: #00471e;
+  --color-success-text: #00471e;
+  --color-error: #db0000;
+  --color-error-dark: #700000;
+  --color-error-light: #ffe0e0;
+  --color-error-hover: #ffe0e0;
+  --color-error-bg: #fceaea;
+  --color-error-border: #f2cccc;
+  --color-error-active-border: #db0000;
+  --color-error-foreground: #db0000;
+  --color-error-dark-foreground: #700000;
+  --color-error-inverse: #fff;
+  --color-error-text: #700000;
+  --color-warning: #f2b100;
+  --color-warning-dark: #573a00;
+  --color-warning-light: #fffbbd;
+  --color-warning-hover: #db9200;
+  --color-warning-bg: #fef7e6;
+  --color-warning-border: #f9dfa3;
+  --color-warning-foreground: #f2b100;
+  --color-warning-dark-foreground: #573a00;
+  --color-warning-inverse: #573a00;
+  --color-surface-warning: #fffbbd;
+  --color-text-warning: #573a00;
+  --color-info: #006ce0;
+  --color-info-dark: #002a66;
+  --color-info-light: #d1f1ff;
+  --color-info-hover: #003b8f;
+  --color-info-bg: #ebf3fc;
+  --color-info-border: #b3d1f0;
+  --color-info-foreground: #006ce0;
+  --color-info-dark-foreground: #002a66;
+  --color-info-inverse: #fff;
+  --color-overlay: #00000080;
+  --color-shadow: #00000014;
+  --color-hover: #0000000d;
+  --color-tooltip-bg: #000000d9;
+  --color-tooltip-text: #fff;
+  --color-voice-purple: #8575ff;
+  --color-voice-purple-dark: #4200db;
+  --color-voice-purple-light: #8575ff;
+  --color-voice-red: #db0000;
+  --color-voice-red-dark: #700000;
+  --color-voice-amber: #f2b100;
+  --color-voice-purple-glow: #4200db66;
+  --color-voice-red-glow: #db000066;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace;
+  --text-2xs: .5625rem;
+  --text-xs: .625rem;
+  --text-sm: .6875rem;
+  --text-base: .75rem;
+  --text-md: .8125rem;
+  --text-lg: .875rem;
+  --text-xl: 1rem;
+  --text-2xl: 1.125rem;
+  --text-3xl: 1.25rem;
+  --text-4xl: 1.5rem;
+  --text-5xl: 2rem;
+  --spacing-1: calc(.25rem * 1);
+  --spacing-1-5: calc(.25rem * 1.5);
+  --spacing-2: calc(.25rem * 2);
+  --spacing-3: calc(.25rem * 3);
+  --spacing-4: calc(.25rem * 4);
+  --spacing-5: calc(.25rem * 5);
+  --spacing-6: calc(.25rem * 6);
+  --spacing-7: calc(.25rem * 7);
+  --spacing-8: calc(.25rem * 8);
+  --spacing-9: calc(.25rem * 9);
+  --spacing-10: calc(.25rem * 10);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 8px;
+  --shadow-sm: 0 1px 2px #0000000d;
+  --shadow-md: 0 4px 12px #00000014;
+  --color-success-bg-solid: #d9ffd6;
+  --color-error-bg-solid: #ffe0e0;
+  --color-error-border-solid: #ffe0e0;
+  --color-warning-bg-solid: #fffbbd;
+  --color-warning-text: #573a00;
+  --color-info-bg-solid: #d1f1ff;
+  --color-info-bg-solid-alt: #d1f1ff;
+  --color-info-text: #002a66;
+  --color-info-text-alt: #002a66;
+  --color-emerald: #10b981;
+  --color-teal: #4ecdc4;
+  --color-code-bg: #f3f3f7;
+  --color-code-header-bg: #f1f3f5;
+  --color-code-text: #24292e;
+  --color-code-border: #e1e4e8;
+  --color-code-muted: #6a737d;
+  --color-inline-code-bg: #f3f3f7;
+  --color-inline-code-text: #24292e;
+  --color-inline-code-border: #e1e4e8;
+  --color-scrollbar-thumb: #d1d5db;
+  --color-scrollbar-track: transparent;
+  --color-graph-node-text: #333;
+  --color-graph-node-text-dim: #7f8c8d;
+  --color-graph-edge-default: #95a5a6;
+  --color-graph-edge-cross: #e67e22;
+  --color-graph-edge-text: #666;
+  --color-graph-edge-stroke: #fff;
+  --color-graph-highlight-bg: #ff6b6b;
+  --color-graph-highlight-border: #e74c3c;
+  --color-graph-search-bg: gold;
+  --color-graph-search-border: orange;
+  --color-graph-focus-border: #c0392b;
+  --color-graph-external-border: #95a5a6;
+  --color-graph-cat-file: #3498db;
+  --color-graph-cat-folder: #7f8c8d;
+  --color-graph-cat-file-aggregate: #2980b9;
+  --color-graph-cat-class: #9b59b6;
+  --color-graph-cat-function: #2ecc71;
+  --color-graph-cat-method: #1abc9c;
+  --color-graph-cat-variable: #f39c12;
+  --color-graph-cat-import: #d35400;
+  --color-graph-cat-module: #5b6abf;
+  --color-graph-cat-concept: #e74c3c;
+  --color-graph-cat-person: #ff6b6b;
+  --color-graph-cat-org: #4ecdc4;
+  --color-graph-cat-organization: #4ecdc4;
+  --color-graph-cat-product: #a29bfe;
+  --color-graph-cat-metric: #fd79a8;
+  --color-graph-cat-location: #34495e;
+  --color-graph-cat-date: #e056a0;
+  --color-graph-cat-code: #3498db;
+  --color-graph-cat-doc: #7f8c8d;
+  --color-graph-cat-url: #00b894;
+  --color-graph-cat-email: #6c5ce7;
+  --color-graph-cat-unknown: #bdc3c7;
+  --color-graph-rel-contains: #bdc3c7;
+  --color-graph-rel-extends: #9b59b6;
+  --color-graph-rel-implements: #3498db;
+  --color-graph-rel-imports: #e67e22;
+  --color-graph-rel-uses: #2ecc71;
+  --color-graph-rel-calls: #27ae60;
+  --color-graph-rel-references: #f39c12;
+  --color-graph-rel-related-to: #95a5a6;
+  --color-graph-rel-works-on: #e74c3c;
+  --color-graph-rel-owns: #1abc9c;
+  --color-graph-rel-depends-on: #e67e22;
+  --color-graph-rel-parent-of: #bdc3c7;
+  --qs-content: #fff;
+  --qs-main: #fff;
+  --qs-primary-foreground: #131920;
+  --qs-secondary-foreground: #656871;
+  --qs-tertiary-foreground: #9ca3af;
+  --qs-placeholder-foreground: #8c8c94;
+  --qs-divider: #dedee3;
+  --qs-default-border: #8c8c94;
+  --qs-neutral-soft: #b4b4bb;
+  --qs-neutral-gray-50: #f9fafb;
+  --qs-tertiary-background: #f9fafb;
+  --qs-action-hover: #f3f3f7;
+  --qs-primary-default: #4200db;
+  --qs-primary-dark: #35009e;
+  --qs-primary-light: #e8e6ff;
+  --qs-success-default: #00802f;
+  --qs-error-default: #db0000;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif;
+  --safe-top: 0px;
+  --safe-bottom: 0px;
+  --safe-left: 0px;
+  --safe-right: 0px;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif;
+  --qs-font-base-letter-spacing: .15px;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029;
+  --qs-width-modal-sm: 384px;
+  --qs-width-modal-md: 600px;
+  --qs-width-modal-lg: 1136px;
+  --qs-grid-gap: 16px;
+  --qs-grid-gap-xl: 24px;
+  --qs-primary-medium: #8575ff;
+  --qs-primary-inverse: #fff;
+  --qs-neutral-lightest: #f9f9fb;
+  --qs-neutral-light: #f3f3f7;
+  --qs-neutral-default: #dedee3;
+  --qs-neutral-medium: #8c8c94;
+  --qs-neutral-deep: #656871;
+  --qs-neutral-dark: #333843;
+  --qs-neutral-strong: #131920;
+  --qs-neutral-white: #fff;
+  --qs-neutral-black: #000;
+  --qs-success-medium: #005c26;
+  --qs-success-dark: #00471e;
+  --qs-success-light: #d9ffd6;
+  --qs-success-inverse: #fff;
+  --qs-info-default: #006ce0;
+  --qs-info-medium: #003b8f;
+  --qs-info-dark: #002a66;
+  --qs-info-light: #d1f1ff;
+  --qs-info-inverse: #fff;
+  --qs-warning-default: #f2b100;
+  --qs-warning-medium: #db9200;
+  --qs-warning-dark: #573a00;
+  --qs-warning-light: #fffbbd;
+  --qs-warning-inverse: #573a00;
+  --qs-warning-experimental: #f2b100;
+  --qs-warning-experimental-light: #fffbbd;
+  --qs-warning-experimental-light-foreground: #fffbbd;
+  --qs-error-medium: #900;
+  --qs-error-dark: #700000;
+  --qs-error-light: #ffe0e0;
+  --qs-error-inverse: #fff;
+  --qs-connection-default: #db3300;
+  --qs-connection-soft: #ff997a;
+  --qs-connection-light: #ffe0d6;
+  --qs-connection-dark: #661800;
+  --qs-automation-default: #b3008f;
+  --qs-automation-medium: #d600ba;
+  --qs-automation-soft: #ff94f1;
+  --qs-automation-light: #ffe0fb;
+  --qs-automation-dark: #660052;
+  --qs-insight-default: #a000b8;
+  --qs-insight-soft: #f299ff;
+  --qs-insight-light: #fce6ff;
+  --qs-insight-dark: #590066;
+  --qs-visualization-default: #7300e5;
+  --qs-visualization-soft: #d4a8ff;
+  --qs-visualization-light: #f2e5ff;
+  --qs-visualization-dark: #45008a;
+  --qs-spice: #ff9800;
+  --qs-coachmark: #006ce0;
+  --qs-brand: #fff;
+  --qs-brand-foreground: #131920;
+  --qs-brand-navbar: #131920;
+  --qs-brand-navbar-foreground: #fff;
+  --qs-brand-navbar-light: #dedee3;
+  --qs-brand-navbar-dark: #000;
+  --qs-application-navbar: #4200db;
+  --qs-application-navbar-foreground: #fff;
+  --qs-application-navbar-light: #e8e6ff;
+  --qs-application-navbar-dark: #35009e;
+  --qs-dimension: #4200db;
+  --qs-dimension-foreground: #fff;
+  --qs-dimension-experimental: #4200db;
+  --qs-dimension-experimental-foreground: #4200db;
+  --qs-measure: #00802f;
+  --qs-measure-foreground: #fff;
+  --qs-measure-experimental: #f2b100;
+  --qs-measure-experimental-foreground: #f2b100;
+  --qs-content-inverse: #333843;
+  --qs-content-inverse-active: #131920;
+  --qs-secondary: #dedee3;
+  --qs-disabled: #8c8c94;
+  --qs-divider-light: #f3f3f7;
+  --qs-hover-border: #333843;
+  --qs-active-border: #4200db;
+  --qs-disabled-border: #dedee3;
+  --qs-error-border: #ffe0e0;
+  --qs-error-active-border: #db0000;
+  --qs-disabled-foreground: #b4b4bb;
+  --qs-primary-inverse-foreground: #fff;
+  --qs-error-foreground: #db0000;
+  --qs-contrast-foreground: #131920;
+  --qs-main-foreground: #131920;
+  --qs-main-secondary-foreground: #656871;
+  --qs-action-disabled: #f3f3f7;
+  --qs-action-active: #e8e6ff;
+  --qs-default-badge: #dedee3;
+  --qs-tag-default: #dedee3;
+  --qs-tag-soft-border: #b4b4bb;
+  --qs-focus-offset: 1px;
+  --qs-toggle-tile-sm: calc(.25rem * 8);
+  --qs-toggle-tile-md: calc(.25rem * 12);
+  --qs-toggle-tile-lg: calc(.25rem * 15);
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029;
+  --react-pdf-text-layer: 1;
+  --highlight-bg-color: #b400aa;
+  --highlight-selected-bg-color: #006400;
+  --react-pdf-annotation-layer: 1;
+  --annotation-unfocused-field-background: url("data:image/svg+xml;charset=UTF-8,<svg width='1px' height='1px' xmlns='http://www.w3.org/2000/svg'><rect width='100%' height='100%' style='fill:rgba(0, 54, 255, 0.13);'/></svg>");
+  --input-focus-border-color: Highlight;
+  --input-focus-outline: 1px solid Canvas;
+  --input-unfocused-border-color: transparent;
+  --input-disabled-border-color: transparent;
+  --input-hover-border-color: black;
+  --link-outline: none;
+  color-scheme: light;
+}
+body { background: var(--color-bg); color: var(--color-text); }
+a { color: var(--color-link, var(--color-primary)); }</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Homeculator">
+<meta name="application-name" content="Homeculator">
+<meta name="theme-color" content="#1F6FEB">
+<title>Homeculator</title>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<style>
+  :root{
+    --blue:#1F6FEB; --teal:#0EA5B7; --grad1:#1F6FEB; --grad2:#0EA5B7;
+    --bg:#eef1f6; --surface:#ffffff; --text:#0f2740; --muted:#8a94a6;
+    --border:#e9edf3; --shadow:0 4px 16px rgba(15,39,64,.06);
+    --radius:20px; --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Heebo',sans-serif;
+  }
+  body.dark{
+    --bg:#0b0f17; --surface:#141b26; --text:#e7ebf2; --muted:#9aa6b8;
+    --border:#232c3b; --shadow:0 4px 16px rgba(0,0,0,.45); --grad1:#2f7bf6; --grad2:#12b5c9;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);padding-bottom:84px;overflow-x:hidden;min-height:100vh}
+  .appbar{background:var(--surface);color:var(--text);padding:calc(env(safe-area-inset-top) + 16px) 20px 14px;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .logo-chip{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--grad2),var(--grad1));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:19px;box-shadow:0 6px 16px rgba(14,165,183,.4);flex:0 0 auto}
+  .brand h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.4px;line-height:1}
+  .brand .sub{font-size:11px;color:var(--muted);font-weight:600;margin-top:3px}
+  .who{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;flex:0 0 auto}
+  .view{display:none;padding:16px;animation:fade .25s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .hero{margin:2px 2px 16px;padding:20px;border-radius:24px;background:linear-gradient(145deg,var(--grad1),var(--grad2) 95%);box-shadow:0 14px 34px rgba(31,111,235,.33);position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-35px;left:-18px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.12)}
+  .hero .in{position:relative}
+  .hero .lbl{font-size:12px;color:rgba(255,255,255,.85);font-weight:600}
+  .hero .val{font-size:42px;font-weight:800;color:#fff;letter-spacing:-1.5px;line-height:1.05}
+  .hero .bar{margin-top:8px;height:7px;background:rgba(255,255,255,.25);border-radius:5px;overflow:hidden}
+  .hero .bar > div{height:100%;background:#fff;border-radius:5px;transition:width .4s}
+  .hero .note{font-size:10px;color:rgba(255,255,255,.8);margin-top:5px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+  .card h3{margin:0 0 12px;font-size:13px;font-weight:800;color:var(--text)}
+  .pie-wrap{display:flex;align-items:center;gap:16px}
+  .legend{flex:1;font-size:11px;line-height:1.9}
+  .legend .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-inline-end:5px}
+  .sec-title{font-size:13px;font-weight:800;color:var(--text);margin:6px 2px 12px}
+  .mods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mod{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:13px;box-shadow:var(--shadow);position:relative;cursor:pointer;transition:transform .1s}
+  .mod:active{transform:scale(.97)}
+  .mod .ico{font-size:22px}
+  .mod .nm{font-size:13px;font-weight:800;color:var(--text);margin-top:5px}
+  .mod .amt{font-size:15px;font-weight:800;margin-top:2px}
+  .mod .tag{position:absolute;top:10px;inset-inline-start:10px;font-size:8px;background:#e7f0ff;color:var(--blue);font-weight:800;padding:2px 6px;border-radius:5px}
+  body.dark .mod .tag{background:#1e2a3d}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgba(0,0,0,.06)}
+  .nav button{flex:1;background:none;border:none;padding:10px 0 9px;font-family:var(--font);color:var(--muted);font-size:10px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .nav button.active{color:var(--blue);font-weight:800}
+  .navplus{flex:0 0 auto;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--grad1),var(--grad2));color:#fff;border:5px solid var(--surface);margin:-24px 6px 0;box-shadow:0 10px 26px rgba(31,111,235,.5);display:flex;align-items:center;justify-content:center;font-size:24px;padding:0;cursor:pointer;transition:transform .12s}
+  .navplus:active{transform:scale(.92)}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal-backdrop.show{display:flex}
+  .modal{background:var(--surface);border-radius:18px;padding:22px;width:100%;max-width:380px;box-shadow:0 12px 40px rgba(0,0,0,.3);max-height:88vh;overflow-y:auto}
+  .modal h3{margin:0 0 14px;font-size:18px;color:var(--text)}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:var(--text)}
+  .field input,.field select{width:100%;padding:13px;border:1.5px solid var(--border);border-radius:12px;font-size:16px;font-family:var(--font);background:var(--surface);color:var(--text)}
+  .btn{width:100%;padding:16px;border:none;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;font-family:var(--font);transition:transform .1s}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.ghost{background:var(--surface);color:var(--blue);border:1.5px solid var(--border)}
+  .btn+.btn{margin-top:10px}
+  .back{width:32px;height:32px;border-radius:9px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:18px;border:none;cursor:pointer;flex:0 0 auto}
+  .banner{margin:4px 2px 0;padding:12px 14px;background:#e7f0ff;border-radius:14px;font-size:11px;color:var(--blue);font-weight:700;text-align:center}
+  body.dark .banner{background:#17233a}
+</style>
+</head>
+<body>
+
+<div id="loginOverlay" style="position:fixed;inset:0;z-index:200;background:var(--bg);display:none;align-items:center;justify-content:center;padding:24px">
+  <div style="width:100%;max-width:360px;text-align:center">
+    <div style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--grad2),var(--grad1));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:30px;margin:0 auto 16px;box-shadow:0 10px 26px rgba(31,111,235,.4)">H</div>
+    <h2 style="margin:0 0 6px;font-size:22px;color:var(--text)">Homeculator</h2>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:22px">התחברו כדי לגשת לנתונים המשותפים</div>
+    <div class="field" style="text-align:start"><label>אימייל</label><input type="email" id="authEmail" autocomplete="username" placeholder="name@example.com"></div>
+    <div class="field" style="text-align:start"><label>סיסמה</label><input type="password" id="authPass" autocomplete="current-password" placeholder="••••••"></div>
+    <button class="btn primary" onclick="fbLogin()">התחבר</button>
+    <div id="authMsg" style="font-size:12px;font-weight:700;margin-top:12px;min-height:16px"></div>
+    <div style="font-size:11px;color:var(--muted);margin-top:16px;line-height:1.6">🔒 הנתונים נגישים רק לאחר התחברות. אם אין לכם עדיין משתמש — צרו אותו ב-Firebase console (Authentication → Users).</div>
+  </div>
+</div>
+
+<div class="appbar">
+  <div class="brand">
+    <div class="logo-chip" id="logoChip">H</div>
+    <div>
+      <h1 id="brandTitle">Homeculator</h1>
+      <div class="sub" id="brandSub">דצמבר 2026 · בני + אשתו <span style="opacity:.7">· v0.0.6</span></div>
+    </div>
+  </div>
+  <div class="who" id="whoAvatar">ב</div>
+</div>
+
+<!-- HOME / DASHBOARD -->
+<div class="view active" id="view-home">
+  <div class="hero">
+    <div class="in">
+      <div class="lbl">נשאר החודש מהתקציב</div>
+      <div class="val" id="h-left">– ₪</div>
+      <div class="bar"><div id="h-barfill" style="width:0%"></div></div>
+      <div class="note" id="h-note">–</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>פילוח ההוצאות</h3>
+    <div class="pie-wrap">
+      <div id="pieChart" style="width:120px;height:120px"></div>
+      <div class="legend" id="pieLegend"></div>
+    </div>
+  </div>
+
+  <div class="sec-title">המודולים שלי</div>
+  <div class="mods" id="modsGrid"></div>
+</div>
+
+<!-- MODULES VIEW -->
+<div class="view" id="view-mods">
+  <div class="sec-title">כל המודולים</div>
+  <div class="mods" id="modsGridFull"></div>
+</div>
+
+<!-- REPORTS VIEW (placeholder) -->
+<div class="view" id="view-reports">
+  <div class="card"><h3>דוחות</h3><div style="color:var(--muted);font-size:13px">מגמות חודשיות ודוחות — בקרוב.</div></div>
+</div>
+
+<!-- US VIEW (placeholder) -->
+<div class="view" id="view-us">
+  <div class="card">
+    <h3>סנכרון בין בני הזוג (Firebase)</h3>
+    <div id="fbStatus" style="font-size:13px;font-weight:700;margin-bottom:12px">○ לא מחובר — האפליקציה שומרת מקומית במכשיר זה</div>
+    <div class="field"><label>הדביקו כאן את ה-config של Firebase (מהפרויקט שלכם)</label>
+      <textarea id="fbConfig" rows="7" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:12px;font-family:monospace;font-size:12px;background:var(--surface);color:var(--text)" placeholder="{\n  apiKey: \" ...\",\n="" databaseurl:="" \"https:="" ....firebaseio.com\",\n="" projectid:="" \"...\"\n}"=""></textarea></div>
+    <button class="btn primary" onclick="fbConnect()">התחבר וסנכרן</button>
+    <button class="btn ghost" onclick="fbTest()">בדיקת חיבור</button>
+    <button class="btn ghost" onclick="fbLogout()">התנתקות משתמש (Logout)</button>
+    <button class="btn ghost" onclick="fbDisconnect()">נתק חיבור Firebase (חזרה לאחסון מקומי)</button>
+    <div style="font-size:11px;color:var(--muted);margin-top:14px;line-height:1.6">💡 שני בני הזוג מדביקים את <b>אותו</b> config. אחרי חיבור, כל הוצאה שמוזנת במכשיר אחד מופיעה מיד אצל השני.</div>
+  </div>
+  <div class="card">
+    <h3>פילוח לפי בן/בת זוג</h3>
+    <div id="usBreakdown" style="font-size:13px"></div>
+  </div>
+</div>
+
+<!-- MODULE DETAIL VIEW -->
+<div class="view" id="view-module">
+  <div class="appbar" style="margin:-16px -16px 16px;border-radius:0">
+    <div class="brand">
+      <button class="back" onclick="go('home')">→</button>
+      <div class="logo-chip" id="modChipIco" style="background:linear-gradient(135deg,#0ea5b7,#1f6feb)">C</div>
+      <div>
+        <h1 id="modTitle" style="font-size:17px">מודול</h1>
+        <div class="sub" id="modSub">מודול בתוך Homeculator</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="in">
+      <div class="lbl" id="modHeroLbl">סך החודש</div>
+      <div class="val" id="modHeroVal">– ₪</div>
+    </div>
+  </div>
+  <div class="banner" id="modBanner">זורם אוטומטית לעוגה של Homeculator</div>
+  <div id="modBody" style="margin-top:16px"></div>
+</div>
+
+<!-- ADD EXPENSE MODAL -->
+<div class="modal-backdrop" id="addModalBd" onclick="if(event.target===this)closeAdd()">
+  <div class="modal" role="dialog">
+    <h3>הוספת הוצאה</h3>
+    <div class="field"><label>קטגוריה</label><select id="addCat"></select></div>
+    <div class="field"><label>תיאור (אופציונלי)</label><input type="text" id="addDesc" placeholder="למשל: קניות שבועיות"></div>
+    <div class="field"><label>סכום (₪)</label><input type="number" inputmode="decimal" id="addAmount" placeholder="0"></div>
+    <div class="field"><label>תאריך</label><input type="date" id="addDate"></div>
+    <button class="btn primary" onclick="saveAdd()">שמור</button>
+    <button class="btn ghost" onclick="closeAdd()">ביטול</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button class="active" data-v="home" onclick="go('home')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg>
+    <span>בית</span>
+  </button>
+  <button data-v="mods" onclick="go('mods')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+    <span>מודולים</span>
+  </button>
+  <button class="navplus" onclick="openAdd()" aria-label="add"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+  <button data-v="reports" onclick="go('reports')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 14l4-4 3 3 5-6"></path></svg>
+    <span>דוחות</span>
+  </button>
+  <button data-v="us" onclick="go('us')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+    <span>אנחנו</span>
+  </button>
+</div>
+
+<script>
+/* ===== Homeculator v0.0.6 — corrected apiKey (fix api-key-not-valid) with demo data (localStorage) ===== */
+const NIS = ' \u20aa';
+const STORE_KEY = 'homeculator_v1';
+
+// 8 modules definition
+const MODULES = [
+  { id:'car',      icon:'\ud83d\ude97', name:'רכב', connected:true,  color:'#1f6feb' },
+  { id:'super',    icon:'\ud83d\uded2', name:'סופרמרקט',   color:'#0ea5b7' },
+  { id:'utils',    icon:'\ud83d\udca1', name:'חשבונות',    color:'#f59e0b' },
+  { id:'housing',  icon:'\ud83c\udfe0', name:'דיור',       color:'#8b5cf6' },
+  { id:'family',   icon:'\ud83d\udc6a', name:'משפחה',      color:'#ec4899' },
+  { id:'leisure',  icon:'\ud83c\udfad', name:'פנאי וקניות',color:'#14b8a6' },
+  { id:'income',   icon:'\ud83d\udcb0', name:'הכנסות',     color:'#10b981' },
+  { id:'savings',  icon:'\ud83c\udfe6', name:'חיסכון',     color:'#6366f1' },
+];
+
+// default demo data (expenses per module, current month)
+const DEMO = {
+  budgetTotal: 9000,
+  budgets: { car:1200, super:1400, utils:900, housing:1700, family:700, leisure:600, income:0, savings:500 },
+  expenses: [
+    { mod:'car',     desc:'דלק',        amount:378, date:'2026-12-04', who:'ב' },
+    { mod:'car',     desc:'ביטוח',       amount:662, date:'2026-12-01', who:'ב' },
+    { mod:'super',   desc:'קניות שבועיות',amount:640, date:'2026-12-02', who:'א' },
+    { mod:'super',   desc:'קניות שבועיות',amount:630, date:'2026-12-06', who:'ב' },
+    { mod:'utils',   desc:'חשמל',        amount:420, date:'2026-12-03', who:'ב' },
+    { mod:'utils',   desc:'מים+ארנונה',  amount:400, date:'2026-12-03', who:'א' },
+    { mod:'housing', desc:'משכנתא',       amount:1610, date:'2026-12-01', who:'ב' },
+    { mod:'family',  desc:'חוג לילד',     amount:300, date:'2026-12-05', who:'א' },
+    { mod:'leisure', desc:'מסעדה',        amount:240, date:'2026-12-07', who:'ב' },
+  ]
+};
+
+let DB = load();
+let currentModule = null;
+
+function load(){
+  try{ const raw=localStorage.getItem(STORE_KEY); if(raw) return JSON.parse(raw); }catch(e){}
+  return JSON.parse(JSON.stringify(DEMO));
+}
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }catch(e){} fbPush(); }
+
+/* ===== Firebase sync layer (compat SDK) ===== */
+var FB_CFG_KEY='homeculator_fb_cfg';
+// Built-in Firebase config — embedded so no paste step is needed.
+var BUILTIN_CFG = {
+  apiKey: "AIzaSyCPv8UdMCQpPorJ58RTb6v73euI2Z7lAks",
+  authDomain: "homeculator.firebaseapp.com",
+  databaseURL: "https://homeculator-default-rtdb.firebaseio.com",
+  projectId: "homeculator",
+  storageBucket: "homeculator.firebasestorage.app",
+  messagingSenderId: "124897319288",
+  appId: "1:124897319288:web:f6deb5cd0ba2078e0e908d"
+};
+var fbApp=null, fbAuth=null, fbUser=null, fbDb=null, fbRoot=null, fbExpRef=null, fbSetRef=null, fbReady=false, fbApplyingRemote=false;
+function setFbStatus(txt, color){ var el=document.getElementById("fbStatus"); if(el){ el.textContent=txt; el.style.color=color||"var(--text)"; } }
+function parseCfg(raw){
+  // accept: strict JSON, a bare {...}, or a full "const firebaseConfig = {...};" paste.
+  var cfg={}; if(!raw) return null;
+  var s=String(raw).trim();
+  try{ return JSON.parse(s); }catch(e){}
+  // robust fallback: pull every key: "value" pair anywhere in the text.
+  var re=/([A-Za-z0-9_]+)\s*:\s*["\x27]([^"\x27]+)["\x27]/g, m;
+  while((m=re.exec(s))!==null){ cfg[m[1]]=m[2]; }
+  // require the essentials to consider it valid
+  if(!cfg.apiKey || !cfg.databaseURL){ return Object.keys(cfg).length?cfg:null; }
+  return cfg;
+}
+function fbInitFrom(cfg){
+  if(typeof firebase==="undefined"){ setFbStatus("\u26a0\ufe0f ספריית Firebase לא נטענה (בדקו חיבור אינטרנט)", "#C8102E"); return false; }
+  if(!cfg || !cfg.databaseURL){ setFbStatus("\u26a0\ufe0f ה-config חסר databaseURL — ודאו שהעתקתם את הכתובת המלאה", "#C8102E"); return false; }
+  try{
+    if(fbApp){ try{ fbApp.delete(); }catch(e){} fbApp=null; }
+    fbApp=firebase.initializeApp(cfg);
+    fbAuth=firebase.auth(fbApp);
+    fbDb=firebase.database(fbApp);
+    fbRoot=fbDb.ref("homeculator");
+    fbExpRef=fbRoot.child("expenses");
+    fbSetRef=fbRoot.child("settings");
+    // react to login/logout: show app only when signed in; attach DB listeners then.
+    fbAuth.onAuthStateChanged(function(user){
+      fbUser=user;
+      if(user){ fbReady=true; showApp(true); attachDbListeners(); seedLocalExpensesOnce(); setFbStatus("\u2705 מחובר כ-"+(user.email||""), "#1e8e3e"); }
+      else { fbReady=false; try{ if(fbExpRef) fbExpRef.off(); if(fbSetRef) fbSetRef.off(); }catch(e){} showApp(false); }
+    });
+    return true;
+  }catch(e){ setFbStatus("\u26a0\ufe0f החיבור נכשל: "+(e&&e.message?e.message:e), "#C8102E"); fbReady=false; return false; }
+}
+function attachDbListeners(){
+  if(!fbExpRef || !fbSetRef) return;
+  fbExpRef.on("value", function(snap){
+    var val=snap.val()||{};
+    fbApplyingRemote=true;
+    var arr=[]; Object.keys(val).forEach(function(k){ var e=val[k]; if(e&&typeof e==="object"){ e._id=k; arr.push(e); } });
+    DB.expenses=arr;
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }catch(e){}
+    refreshAll();
+    fbApplyingRemote=false;
+  }, function(err){ setFbStatus("\u26a0\ufe0f שגיאת חיבור: "+(err&&err.message?err.message:err), "#C8102E"); });
+  fbSetRef.on("value", function(snap){
+    var s=snap.val(); if(s){ fbApplyingRemote=true; if(typeof s.budgetTotal==="number") DB.budgetTotal=s.budgetTotal; if(s.budgets&&typeof s.budgets==="object") DB.budgets=s.budgets; try{ localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }catch(e){} refreshAll(); fbApplyingRemote=false; }
+  });
+}
+function showApp(signedIn){
+  var ov=document.getElementById("loginOverlay"); if(ov) ov.style.display = signedIn ? "none" : "flex";
+}
+function setAuthMsg(txt, color){ var el=document.getElementById("authMsg"); if(el){ el.textContent=txt; el.style.color=color||"var(--muted)"; } }
+function fbLogin(){
+  if(!fbAuth){ setAuthMsg("\u26a0\ufe0f אין חיבור ל-Firebase. ודאו שהגדרתם config בטאב אנחנו.", "#C8102E"); return; }
+  var email=(document.getElementById("authEmail")||{}).value||"";
+  var pass=(document.getElementById("authPass")||{}).value||"";
+  if(!email || !pass){ setAuthMsg("\u26a0\ufe0f הזינו אימייל וסיסמה", "#C8102E"); return; }
+  setAuthMsg("\u231b מתחבר\u2026", "var(--muted)");
+  fbAuth.signInWithEmailAndPassword(email, pass)
+    .then(function(){ setAuthMsg("", "var(--muted)"); })
+    .catch(function(e){
+      var code=(e&&e.code)||"";
+      var msg = (code.indexOf("wrong-password")>=0||code.indexOf("invalid-credential")>=0) ? "אימייל או סיסמה שגויים" :
+                (code.indexOf("user-not-found")>=0) ? "המשתמש לא קיים \u2014 צרו אותו ב-Firebase console" :
+                (code.indexOf("invalid-email")>=0) ? "כתובת אימייל לא תקינה" : ("שגיאה: "+(e&&e.message?e.message:code));
+      setAuthMsg("\u26a0\ufe0f "+msg, "#C8102E");
+    });
+}
+function fbLogout(){ if(fbAuth){ try{ fbAuth.signOut(); }catch(e){} } }
+function fbPush(){
+  // push settings only; expenses are managed per-item (addExpenseRemote/removeExpenseRemote).
+  if(fbReady && fbSetRef && !fbApplyingRemote){ try{ fbSetRef.set({ budgetTotal: DB.budgetTotal, budgets: DB.budgets }); }catch(e){} }
+}
+function addExpenseRemote(exp){
+  // when connected, add ONE expense child (merge-safe); returns true if handled remotely.
+  if(fbReady && fbExpRef){ try{ fbExpRef.push(exp); return true; }catch(e){} }
+  return false;
+}
+function seedLocalExpensesOnce(){
+  // one-time: if the shared expenses node is empty but we have local demo/real expenses, upload them.
+  if(!fbReady || !fbExpRef) return;
+  fbExpRef.once("value", function(snap){
+    if(!snap.exists() && DB.expenses && DB.expenses.length){
+      DB.expenses.forEach(function(e){ var c=Object.assign({},e); delete c._id; try{ fbExpRef.push(c); }catch(x){} });
+    }
+    if(fbSetRef){ try{ fbSetRef.update({ budgetTotal: DB.budgetTotal, budgets: DB.budgets }); }catch(x){} }
+  });
+}
+function fbConnect(){
+  var raw=(document.getElementById("fbConfig")||{}).value||"";
+  var cfg=parseCfg(raw);
+  if(!cfg){ setFbStatus("\u26a0\ufe0f ה-config לא תקין — הדביקו את האובייקט המלא מ-Firebase", "#C8102E"); return; }
+  setFbStatus("\u231b מתחבר…", "var(--muted)");
+  if(fbInitFrom(cfg)){ try{ localStorage.setItem(FB_CFG_KEY, raw); }catch(e){} /* seeding happens in the auth callback after login */ }
+}
+function fbTest(){
+  if(!fbReady || !fbExpRef){ setFbStatus("\u26a0\ufe0f עדיין לא מחובר — לחצו קודם ‘התחבר וסנכרן’", "#C8102E"); return; }
+  setFbStatus("\u231b בודק חיבור…", "var(--muted)");
+  fbRoot.child("_ping").set(Date.now()).then(function(){ setFbStatus("\u2705 בדיקת חיבור הצליחה — הכתיבה ל-Firebase עובדת", "#1e8e3e"); })
+    .catch(function(e){ setFbStatus("\u26a0\ufe0f בדיקת חיבור נכשלה: "+(e&&e.message?e.message:e)+" (בדקו את חוקי האבטחה ב-Firebase)", "#C8102E"); });
+}
+function fbDisconnect(){
+  try{ if(fbExpRef) fbExpRef.off(); if(fbSetRef) fbSetRef.off(); }catch(e){}
+  try{ if(fbApp) fbApp.delete(); }catch(e){}
+  fbApp=null; fbDb=null; fbRoot=null; fbExpRef=null; fbSetRef=null; fbReady=false;
+  try{ localStorage.removeItem(FB_CFG_KEY); }catch(e){}
+  setFbStatus("\u25cb מנותק — חזרה לאחסון מקומי במכשיר זה", "var(--muted)");
+}
+function fbAutoConnect(){
+  var raw=null; try{ raw=localStorage.getItem(FB_CFG_KEY); }catch(e){}
+  var cfg=null;
+  if(raw){ cfg=parseCfg(raw); }
+  // fall back to the built-in config if nothing valid was saved
+  if(!cfg || !cfg.apiKey || !cfg.databaseURL){ cfg=BUILTIN_CFG; }
+  // show the active config in the textarea (for transparency)
+  var el=document.getElementById("fbConfig");
+  if(el && !el.value){ el.value=JSON.stringify(cfg,null,2); }
+  if(cfg){ showApp(false); fbInitFrom(cfg); }
+}
+function refreshAll(){
+  if(document.getElementById("view-home").classList.contains("active")) renderHome();
+  if(document.getElementById("view-mods").classList.contains("active")) renderMods("modsGridFull", false);
+  if(document.getElementById("view-module").classList.contains("active") && currentModule) openModule(currentModule);
+  if(document.getElementById("view-us").classList.contains("active")) renderUs();
+}
+function renderUs(){
+  var el=document.getElementById("usBreakdown"); if(!el) return;
+  var by={}; DB.expenses.filter(function(e){return e.mod!=="income";}).forEach(function(e){ var w=e.who||"?"; by[w]=(by[w]||0)+(Number(e.amount)||0); });
+  var keys=Object.keys(by); if(!keys.length){ el.innerHTML='<div style="color:var(--muted)">אין עדיין נתונים</div>'; return; }
+  var tot=keys.reduce(function(a,k){return a+by[k];},0)||1;
+  el.innerHTML=keys.map(function(k){ return '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)"><span>'+k+'</span><b>'+fmt(by[k])+NIS+' \u00b7 '+Math.round(by[k]/tot*100)+'%</b></div>'; }).join("");
+}
+
+function modName(id){ const m=MODULES.find(x=>x.id===id); return m?m.name:id; }
+function modColor(id){ const m=MODULES.find(x=>x.id===id); return m?m.color:'#8a94a6'; }
+function fmt(n){ return Math.round(n).toLocaleString('he-IL'); }
+
+// sum expenses per module (exclude income from spend)
+function moduleTotal(id){
+  return DB.expenses.filter(e=>e.mod===id).reduce((a,e)=>a+(Number(e.amount)||0),0);
+}
+function totalSpent(){
+  return DB.expenses.filter(e=>e.mod!=='income').reduce((a,e)=>a+(Number(e.amount)||0),0);
+}
+
+function renderHome(){
+  const spent=totalSpent(), budget=Number(DB.budgetTotal)||0;
+  const left=budget-spent;
+  document.getElementById('h-left').textContent = fmt(left)+NIS;
+  const pct = budget>0 ? Math.min(100, Math.round(spent/budget*100)) : 0;
+  document.getElementById('h-barfill').style.width = pct+'%';
+  document.getElementById('h-note').textContent = 'הוצאת '+fmt(spent)+' \u20aa מתוך '+fmt(budget)+' \u20aa \u00b7 '+pct+'%';
+  renderPie();
+  renderMods('modsGrid', true);
+}
+
+function renderPie(){
+  const data = MODULES.filter(m=>m.id!=='income').map(m=>({ name:m.name, y:moduleTotal(m.id), color:m.color }))
+    .filter(d=>d.y>0).sort((a,b)=>b.y-a.y);
+  if(typeof Highcharts!=='undefined'){
+    Highcharts.chart('pieChart',{
+      chart:{type:'pie',backgroundColor:'transparent',margin:[0,0,0,0],height:120,width:120},
+      title:{text:null}, credits:{enabled:false}, tooltip:{enabled:false},
+      plotOptions:{pie:{innerSize:'62%',dataLabels:{enabled:false},borderWidth:0}},
+      series:[{data:data,enableMouseTracking:false,animation:{duration:400}}]
+    });
+  }
+  const tot=data.reduce((a,d)=>a+d.y,0)||1;
+  document.getElementById('pieLegend').innerHTML = data.slice(0,5).map(d=>
+    '<div><span class="dot" style="background:'+d.color+'"></span>'+d.name+' \u00b7 '+Math.round(d.y/tot*100)+'%</div>'
+  ).join('');
+}
+
+function renderMods(containerId, limit){
+  const list = limit ? MODULES.slice(0,4) : MODULES;
+  document.getElementById(containerId).innerHTML = list.map(m=>{
+    const amt=moduleTotal(m.id);
+    const tag = m.connected ? '<div class="tag">מחובר</div>' : '';
+    return '<div class="mod" onclick="openModule(\''+m.id+'\')">'+tag+
+      '<div class="ico">'+m.icon+'</div>'+
+      '<div class="nm">'+m.name+(m.id==='car'?' \u00b7 Carculator':'')+'</div>'+
+      '<div class="amt" style="color:'+m.color+'">'+fmt(amt)+NIS+'</div></div>';
+  }).join('');
+}
+
+function go(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.nav button[data-v]').forEach(b=>b.classList.toggle('active', b.getAttribute('data-v')===v));
+  if(v==='home') renderHome();
+  if(v==='mods') renderMods('modsGridFull', false);
+  if(v==='us') renderUs();
+  window.scrollTo(0,0);
+}
+
+function openModule(id){
+  currentModule=id;
+  const m=MODULES.find(x=>x.id===id);
+  document.getElementById('modTitle').textContent = m.name + (id==='car'?' \u00b7 Carculator':'');
+  document.getElementById('modChipIco').textContent = id==='car'?'C':m.icon;
+  document.getElementById('modSub').textContent = id==='car' ? 'מודול בתוך Homeculator \u00b7 יאריס 2026' : 'מודול בתוך Homeculator';
+  document.getElementById('modHeroVal').textContent = fmt(moduleTotal(id))+NIS;
+  const bannerAmt=fmt(moduleTotal(id));
+  document.getElementById('modBanner').textContent = '\u2b06\ufe0f '+bannerAmt+' \u20aa החודש זורמים אוטומטית לעוגה של Homeculator';
+  // list of expenses in this module
+  const rows = DB.expenses.filter(e=>e.mod===id).sort((a,b)=>b.date.localeCompare(a.date)).map(e=>
+    '<div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:13px 15px;margin-bottom:10px">'+
+    '<div><div style="font-weight:700;font-size:14px">'+(e.desc||'—')+'</div>'+
+    '<div style="font-size:11px;color:var(--muted);margin-top:3px">'+e.date+' \u00b7 '+(e.who||'')+'</div></div>'+
+    '<div style="font-weight:800;color:'+modColor(id)+';font-size:16px">'+fmt(e.amount)+NIS+'</div></div>'
+  ).join('') || '<div style="text-align:center;color:var(--muted);padding:30px;font-size:13px">אין עדיין הוצאות במודול הזה</div>';
+  let extra='';
+  if(id==='car'){ extra='<div class="banner" style="background:#fff7e6;color:#b45309">🔗 במוצר הסופי: לחיצה כאן תפתח את אפליקציית Carculator המלאה</div>'; }
+  document.getElementById('modBody').innerHTML = '<div class="sec-title">הוצאות החודש</div>'+rows+extra;
+  go('module');
+}
+
+/* add expense */
+function openAdd(){
+  const sel=document.getElementById('addCat');
+  sel.innerHTML = MODULES.map(m=>'<option value="'+m.id+'">'+m.icon+' '+m.name+'</option>').join('');
+  if(currentModule) sel.value=currentModule;
+  document.getElementById('addDesc').value='';
+  document.getElementById('addAmount').value='';
+  document.getElementById('addDate').value = new Date().toISOString().slice(0,10);
+  document.getElementById('addModalBd').classList.add('show');
+}
+function closeAdd(){ document.getElementById('addModalBd').classList.remove('show'); }
+function saveAdd(){
+  const mod=document.getElementById('addCat').value;
+  const desc=document.getElementById('addDesc').value.trim();
+  const amount=parseFloat(document.getElementById('addAmount').value)||0;
+  const date=document.getElementById('addDate').value || new Date().toISOString().slice(0,10);
+  if(amount<=0){ return; }
+  var exp={ mod:mod, desc:desc, amount:amount, date:date, who:'ב' };
+  if(fbReady){ addExpenseRemote(exp); closeAdd(); }
+  else { DB.expenses.push(exp); save(); closeAdd(); renderHome();
+    if(document.getElementById('view-module').classList.contains('active') && currentModule){ openModule(currentModule); } }
+}
+
+// boot
+function boot(){ renderHome(); showApp(false); fbAutoConnect(); }
+if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
+</script>
+
+
+</body></html>
